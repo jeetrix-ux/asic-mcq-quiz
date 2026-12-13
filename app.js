@@ -165,6 +165,28 @@
       extraBtn: "Comm and SQL sheet",
       extraNote: "The formulas and SQL rules the test likes to ask, on one screen.",
     },
+    skim: {
+      id: "skim",
+      tab: "Verbal and skim (Vi OA)",
+      data: window.QUIZ_SKIM,
+      key: "skim-mcq.v1",
+      docTitle: "Verbal and Skim Topics MCQ Practice",
+      title: "Verbal, digital, code and telecom awareness",
+      lede: "50 questions: grammar and vocabulary, number systems and logic, flip-flops and timing, C and Python output, data structures and operating systems, signals and analog circuits, antennas and processors, and facts about Vi and Indian telecom. Python outputs were run for real; C snippets use defined behaviour only. Each answer has a one-line reason and the unit it is from.",
+      parts: [
+        { id: "A", title: "Verbal", src: "Unit 1: agreement, tenses, usage, vocabulary, para-jumbles." },
+        { id: "B", title: "Digital and programming", src: "Units 2 to 5: logic, sequential timing, C and Python, DSA, OS, cloud." },
+        { id: "C", title: "ECE skim and telecom", src: "Units 6 to 8: signals, analog, antennas, processors, Vi and the Indian market." },
+      ],
+      src: null,
+      fmtRef: (ref) => `Verbal and skim notes, ${text(ref)}`,
+      qnote: (q) => `Question ${q.n} of the verbal and skim bank.`,
+      ok: "Correct. Signal locked.",
+      bad: (L) => `Not quite. The answer is ${L}.`,
+      clean: "Full marks: no mistakes.",
+      extraBtn: "Last-minute sheet",
+      extraNote: "Grammar rules, numbers and Vi facts on one screen.",
+    },
   };
 
   /* ---------- active bank + per-viewer progress (never required) ---------- */
@@ -523,6 +545,7 @@
     if (B.id === "net") return renderNetSheet();
     if (B.id === "mobile") return renderMobileSheet();
     if (B.id === "comm") return renderCommSheet();
+    if (B.id === "skim") return renderSkimSheet();
     setView(`
       <div class="qhead"><p class="qcount">Errata</p><button class="btn ghost" data-act="home">All sections</button></div>
       <section class="errata">
@@ -662,6 +685,31 @@
           <li><b>SQL joins and ranks:</b> LEFT JOIN + WHERE on the right table = inner join · RANK 1,2,2,4 · DENSE_RANK 1,2,2,3 · UNION dedups, UNION ALL keeps · BETWEEN is inclusive.</li>
           <li><b>DB theory:</b> 2NF no partial, 3NF no transitive dependency · PK unique + NOT NULL · TRUNCATE is DDL, DELETE is DML · ACID = atomic, consistent, isolated, durable.</li>
           <li><b>Linux:</b> chmod r4 w2 x1, 755 = rwxr-xr-x · kill -9 = SIGKILL · ss -tulpn ports · tail -f logs · cron: min hour dom month dow.</li>
+        </ul>
+      </section>`);
+    app.focus({ preventScroll: true });
+  }
+
+  function renderSkimSheet() {
+    setView(`
+      <div class="qhead"><p class="qcount">Last-minute sheet</p><button class="btn ghost" data-act="home">All sections</button></div>
+      <section class="errata">
+        <h1 class="stem">Rules, numbers and facts to carry in</h1>
+        <p class="lede">Read this once before the test. Every line is explained in the Verbal and Skim notes.</p>
+        <ul>
+          <li><b>Agreement:</b> each / every / either / neither are singular · neither ... nor: verb follows the nearer subject · along with / as well as do not pluralise.</li>
+          <li><b>Usage:</b> no future after if / when · no sooner ... than, hardly ... when · senior / superior / prefer to · an hour, a university · advice, information, equipment are uncountable.</li>
+          <li><b>Para-jumbles:</b> the opener has a full noun, no pronoun or connector · find pronoun pairs · RC options with always / never are usually wrong.</li>
+          <li><b>Numbers:</b> n-bit two's complement −2<sup>n−1</sup> to 2<sup>n−1</sup> − 1 · XOR = 4 NAND, OR = 3, AND = 2 · 2<sup>n</sup>:1 MUX has n select lines.</li>
+          <li><b>Sequential:</b> JK 11 toggles, SR 11 forbidden · ring n states, Johnson 2n, LFSR 2<sup>n</sup> − 1 · f<sub>max</sub> = 1/(t<sub>cq</sub> + t<sub>logic</sub> + t<sub>setup</sub>) · hold is fixed by delaying the short path, not by the clock.</li>
+          <li><b>C:</b> int division truncates toward 0 (−7/2 = −3, −7%2 = −1) · sizeof includes '\\0' · switch falls through · SQ(2+3) = 11 · static locals persist · ~5 = −6.</li>
+          <li><b>Python:</b> // floors (−7//2 = −4) · mutable defaults are shared · [[0]*3]*2 shares rows · round(2.5) = 2 · == value, is identity.</li>
+          <li><b>DSA / OS:</b> quicksort worst O(n²), merge always O(n log n) · binary search log₂n · deadlock: mutual exclusion, hold and wait, no preemption, circular wait.</li>
+          <li><b>Cloud:</b> containers share the kernel · IaaS / PaaS / SaaS · SDN splits control from data plane · NFV puts functions on commodity servers · OSS runs the network, BSS the business.</li>
+          <li><b>Signals:</b> convolution length N<sub>1</sub> + N<sub>2</sub> − 1 · FIR stable and linear phase · Butterworth flat, Chebyshev ripple, elliptic sharpest · FFT (N/2)log₂N.</li>
+          <li><b>Analog:</b> V<sub>T</sub> 26 mV · HW 40.6%, FW 81.2% · class A 25%, B 78.5% · inverting −R<sub>f</sub>/R<sub>in</sub>, non-inverting 1 + R<sub>f</sub>/R<sub>1</sub>.</li>
+          <li><b>RF:</b> Γ = (Z<sub>L</sub> − Z<sub>0</sub>)/(Z<sub>L</sub> + Z<sub>0</sub>) · VSWR (1 + |Γ|)/(1 − |Γ|) · λ/2 dipole 73 Ω, 2.15 dBi · fibre 1550 nm lowest loss · 8085 64 KB, 8086 1 MB.</li>
+          <li><b>Vi:</b> merger 31 Aug 2018, Vi brand Sept 2020 · government about 49% · CEO Abhijit Kishore (Aug 2025) · about 193 M subscribers (FY26) · 5G from Mumbai, March 2025 · TRAI 1997 · 22 circles · 5G launched 1 Oct 2022 · Telecom Act 2023.</li>
         </ul>
       </section>`);
     app.focus({ preventScroll: true });
