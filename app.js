@@ -144,6 +144,27 @@
       extraBtn: "5G and mobile numbers",
       extraNote: "Every number the test likes to ask, on one screen.",
     },
+    comm: {
+      id: "comm",
+      tab: "Comm and SQL (Vi OA)",
+      data: window.QUIZ_COMM,
+      key: "comm-mcq.v1",
+      docTitle: "Comm, SQL and Linux MCQ Practice",
+      title: "Communication formulas, SQL and Linux",
+      lede: "50 questions: decibels and noise, AM and FM, sampling and PCM, digital modulation and BER, entropy and coding, then SQL query outputs, keys and normal forms, and Linux commands. Every SQL answer was run on SQLite with the sample tables in the notes. Each answer has a one-line working and the unit it is from.",
+      parts: [
+        { id: "A", title: "Communication", src: "Units 1 to 5: dB, noise figure, Shannon, AM/FM, PCM, digital modulation, coding." },
+        { id: "B", title: "SQL and Linux", src: "Units 6 to 9: clauses, NULL, joins, ranking, keys, ACID, shell and network commands." },
+      ],
+      src: null,
+      fmtRef: (ref) => `Comm and SQL notes, ${text(ref)}`,
+      qnote: (q) => `Question ${q.n} of the comm and SQL bank.`,
+      ok: "Query OK, 1 row correct.",
+      bad: (L) => `Bit error. The answer is ${L}.`,
+      clean: "BER = 0: no mistakes.",
+      extraBtn: "Comm and SQL sheet",
+      extraNote: "The formulas and SQL rules the test likes to ask, on one screen.",
+    },
   };
 
   /* ---------- active bank + per-viewer progress (never required) ---------- */
@@ -501,6 +522,7 @@
     if (B.id === "mock") return renderToolkit();
     if (B.id === "net") return renderNetSheet();
     if (B.id === "mobile") return renderMobileSheet();
+    if (B.id === "comm") return renderCommSheet();
     setView(`
       <div class="qhead"><p class="qcount">Errata</p><button class="btn ghost" data-act="home">All sections</button></div>
       <section class="errata">
@@ -612,6 +634,34 @@
           <li><b>Cores:</b> MME → AMF + SMF · S-GW/P-GW → SMF + UPF · HSS → UDM + AUSF · PCRF → PCF · QCI → 5QI · IMSI → SUCI.</li>
           <li><b>Interfaces:</b> X2/Xn between base stations · S1/NG to the core · N1 NAS · N2 NGAP (SCTP) · N3 GTP-U · N4 PFCP · N6 to the data network.</li>
           <li><b>RF quality:</b> RSRP &gt; −80 dBm excellent, &lt; −100 poor · RSRQ &gt; −10 dB good · SINR &gt; 20 dB excellent, &lt; 0 poor · CQI 0 to 15.</li>
+        </ul>
+      </section>`);
+    app.focus({ preventScroll: true });
+  }
+
+  function renderCommSheet() {
+    setView(`
+      <div class="qhead"><p class="qcount">Comm and SQL sheet</p><button class="btn ghost" data-act="home">All sections</button></div>
+      <section class="errata">
+        <h1 class="stem">Formulas and rules the test asks</h1>
+        <p class="lede">Read this once before the test. Every line is worked in the Comm and SQL notes.</p>
+        <ul>
+          <li><b>Decibels:</b> 2× power = 3 dB · 2× voltage = 6 dB · 0 dBm = 1 mW, 30 dBm = 1 W · add powers in mW, not dB.</li>
+          <li><b>Noise:</b> kTB, −174 dBm/Hz · T<sub>e</sub> = (F − 1)290 K · Friis F = F<sub>1</sub> + (F<sub>2</sub> − 1)/G<sub>1</sub> + … in linear terms; the first stage dominates.</li>
+          <li><b>Capacity:</b> Shannon C = B log<sub>2</sub>(1 + S/N), S/N as a ratio · Nyquist 2B log<sub>2</sub>M · Shannon limit −1.6 dB E<sub>b</sub>/N<sub>0</sub>.</li>
+          <li><b>AM:</b> P<sub>t</sub> = P<sub>c</sub>(1 + μ²/2) · η = μ²/(2 + μ²), max 33.3% · μ = (A<sub>max</sub> − A<sub>min</sub>)/(A<sub>max</sub> + A<sub>min</sub>) · AM/DSB 2W, SSB W.</li>
+          <li><b>FM:</b> β = Δf/f<sub>m</sub> · Carson B = 2(Δf + f<sub>m</sub>) · broadcast 75/15 kHz → 180 kHz · J<sub>0</sub> null at β = 2.405 · pre-emphasis 50 µs (India), 75 µs (US).</li>
+          <li><b>Superhet:</b> image = f<sub>s</sub> + 2 f<sub>IF</sub> · AM IF 455 kHz, FM IF 10.7 MHz.</li>
+          <li><b>PCM:</b> f<sub>s</sub> ≥ 2W · R<sub>b</sub> = n f<sub>s</sub> · SQNR = 6.02n + 1.76 dB · 64 kbps voice · T1 1.544 Mbps (μ-law, 24 ch) · E1 2.048 Mbps (A-law, 32 slots).</li>
+          <li><b>DM:</b> no slope overload if Δ f<sub>s</sub> ≥ 2π f<sub>m</sub> A<sub>m</sub>.</li>
+          <li><b>BER:</b> BPSK = QPSK per bit = Q(√(2E<sub>b</sub>/N<sub>0</sub>)), 9.6 dB at 10<sup>−5</sup> · coherent BFSK 3 dB worse · DPSK ½e<sup>−E<sub>b</sub>/N<sub>0</sub></sup> · matched filter 2E/N<sub>0</sub>.</li>
+          <li><b>Bandwidth (null to null):</b> BPSK 2R<sub>b</sub> · QPSK R<sub>b</sub> · 16-QAM R<sub>b</sub>/2 · raised cosine R<sub>s</sub>(1 + α) · MSK spacing R<sub>b</sub>/2.</li>
+          <li><b>Coding:</b> H = Σ p log<sub>2</sub>(1/p), max log<sub>2</sub>M · correct ⌊(d<sub>min</sub> − 1)/2⌋, detect d<sub>min</sub> − 1 · Hamming (7,4) rate 4/7, corrects 1.</li>
+          <li><b>SQL order:</b> FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT · aggregates only in HAVING.</li>
+          <li><b>SQL NULL:</b> = NULL is never true, use IS NULL · COUNT(*) counts rows, COUNT(col) skips NULLs · AVG ignores NULLs · NOT IN with a NULL returns nothing; use NOT EXISTS.</li>
+          <li><b>SQL joins and ranks:</b> LEFT JOIN + WHERE on the right table = inner join · RANK 1,2,2,4 · DENSE_RANK 1,2,2,3 · UNION dedups, UNION ALL keeps · BETWEEN is inclusive.</li>
+          <li><b>DB theory:</b> 2NF no partial, 3NF no transitive dependency · PK unique + NOT NULL · TRUNCATE is DDL, DELETE is DML · ACID = atomic, consistent, isolated, durable.</li>
+          <li><b>Linux:</b> chmod r4 w2 x1, 755 = rwxr-xr-x · kill -9 = SIGKILL · ss -tulpn ports · tail -f logs · cron: min hour dom month dow.</li>
         </ul>
       </section>`);
     app.focus({ preventScroll: true });
