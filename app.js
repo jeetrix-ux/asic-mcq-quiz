@@ -122,6 +122,28 @@
       extraBtn: "Port and number sheet",
       extraNote: "The numbers the test likes to ask, on one screen.",
     },
+    mobile: {
+      id: "mobile",
+      tab: "5G and mobile (Vi OA)",
+      data: window.QUIZ_MOBILE,
+      key: "mobile-mcq.v1",
+      docTitle: "5G and Mobile MCQ Practice",
+      title: "5G and mobile communication",
+      lede: "50 questions on cellular concepts, propagation and fading, multiple access, GSM to UMTS, LTE and the EPC, 5G NR and the 5G core, and network KPIs. About a third are small numericals. Every answer has a one-line working and the unit of the 5G and mobile notes it is from.",
+      parts: [
+        { id: "A", title: "Foundations", src: "Units 1 to 5: generations, reuse and capacity, path loss, fading, multiple access." },
+        { id: "B", title: "2G to 4G systems", src: "Units 6 and 7: GSM, GPRS, IS-95, UMTS, LTE and the EPC." },
+        { id: "C", title: "5G and operations", src: "Units 8 to 10: NR numerology, the 5G core, NSA and SA, slicing, KPIs and optimisation." },
+      ],
+      src: null,
+      fmtRef: (ref) => `5G and mobile notes, ${text(ref)}`,
+      qnote: (q) => `Question ${q.n} of the 5G and mobile bank.`,
+      ok: "Handover successful. Correct.",
+      bad: (L) => `Call dropped. The answer is ${L}.`,
+      clean: "Zero drops: no mistakes.",
+      extraBtn: "5G and mobile numbers",
+      extraNote: "Every number the test likes to ask, on one screen.",
+    },
   };
 
   /* ---------- active bank + per-viewer progress (never required) ---------- */
@@ -478,6 +500,7 @@
     if (B.id === "analog") return renderTraps();
     if (B.id === "mock") return renderToolkit();
     if (B.id === "net") return renderNetSheet();
+    if (B.id === "mobile") return renderMobileSheet();
     setView(`
       <div class="qhead"><p class="qcount">Errata</p><button class="btn ghost" data-act="home">All sections</button></div>
       <section class="errata">
@@ -564,6 +587,31 @@
           <li><b>ICMP:</b> 0 echo reply · 3 unreachable · 5 redirect · 8 echo request · 11 time exceeded.</li>
           <li><b>RIP:</b> 16 = infinity, 30 s updates. <b>Admin distance:</b> connected 0 · static 1 · eBGP 20 · OSPF 110 · RIP 120.</li>
           <li><b>Keys for n users:</b> symmetric n(n − 1)/2 · public-key 2n.</li>
+        </ul>
+      </section>`);
+    app.focus({ preventScroll: true });
+  }
+
+  function renderMobileSheet() {
+    setView(`
+      <div class="qhead"><p class="qcount">5G and mobile numbers</p><button class="btn ghost" data-act="home">All sections</button></div>
+      <section class="errata">
+        <h1 class="stem">Numbers the mobile section asks</h1>
+        <p class="lede">Read this once before the test. Every number here appears in the notes with its context.</p>
+        <ul>
+          <li><b>Reuse:</b> N = i² + ij + j² (1, 3, 4, 7, 9, 12, 13 …) · Q = D/R = √(3N): 3.46 (N = 4), 4.58 (N = 7), 6 (N = 12) · S/I = Q<sup>n</sup>/i<sub>0</sub>, i<sub>0</sub> = 6 omni, 2 for 120°, 1 for 60°. N = 7, n = 4 → 18.66 dB.</li>
+          <li><b>Traffic:</b> A = λH Erlangs · Erlang B for blocked-cleared, Erlang C for blocked-delayed.</li>
+          <li><b>Path loss:</b> FSPL = 32.44 + 20 log d(km) + 20 log f(MHz) · 6 dB per doubling in free space, 12 dB for two-ray · noise −174 dBm/Hz + 10 log B + NF.</li>
+          <li><b>Powers:</b> 1 W = 30 dBm · 20 W = 43 dBm · phone 23 dBm (200 mW) · dBi = dBd + 2.15.</li>
+          <li><b>Fading:</b> f<sub>m</sub> = v/λ · T<sub>c</sub> ≈ 0.423/f<sub>m</sub> · B<sub>c</sub> ≈ 1/(5σ) at 0.5, 1/(50σ) at 0.9.</li>
+          <li><b>GSM:</b> 200 kHz · 8 slots · 270.833 kbps · GMSK · frame 4.615 ms · GSM-900 duplex 45 MHz · 124 carriers.</li>
+          <li><b>CDMA:</b> IS-95 1.25 MHz, 1.2288 Mcps, 64 Walsh codes, 800 Hz power control · WCDMA 5 MHz, 3.84 Mcps, 1500 Hz.</li>
+          <li><b>LTE:</b> 15 kHz SCS · RB = 12 subcarriers = 180 kHz × 0.5 ms · 1.4/3/5/10/15/20 MHz = 6/15/25/50/75/100 RBs · TTI 1 ms, frame 10 ms · 504 PCIs · 8 HARQ processes.</li>
+          <li><b>NR:</b> SCS 15 × 2<sup>μ</sup> kHz · 14 symbols per slot · 2<sup>μ</sup> slots per ms · FR1 ≤ 100 MHz, FR2 ≤ 400 MHz · n78 at 30 kHz = 273 RBs · 1008 PCIs · LDPC data, Polar control.</li>
+          <li><b>IMT-2020:</b> 20 Gbps DL peak · 100 Mbps user rate · 1 ms URLLC · 10<sup>6</sup> devices/km² · 500 km/h.</li>
+          <li><b>Cores:</b> MME → AMF + SMF · S-GW/P-GW → SMF + UPF · HSS → UDM + AUSF · PCRF → PCF · QCI → 5QI · IMSI → SUCI.</li>
+          <li><b>Interfaces:</b> X2/Xn between base stations · S1/NG to the core · N1 NAS · N2 NGAP (SCTP) · N3 GTP-U · N4 PFCP · N6 to the data network.</li>
+          <li><b>RF quality:</b> RSRP &gt; −80 dBm excellent, &lt; −100 poor · RSRQ &gt; −10 dB good · SINR &gt; 20 dB excellent, &lt; 0 poor · CQI 0 to 15.</li>
         </ul>
       </section>`);
     app.focus({ preventScroll: true });
