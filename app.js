@@ -100,6 +100,28 @@
       extraBtn: "No-calculator toolkit",
       extraNote: "Values and unit shortcuts that make the numericals quick by hand.",
     },
+    net: {
+      id: "net",
+      tab: "Networking (Vi OA)",
+      data: window.QUIZ_NET,
+      key: "net-mcq.v1",
+      docTitle: "Networking MCQ Practice",
+      title: "Networking for the online assessment",
+      lede: "50 questions across layers, devices, error control, IPv4 and IPv6, subnetting, ARP, ICMP, DHCP, routing, TCP and UDP, ports and security. Nine are subnetting numericals. Every answer has a one-line working and the unit of the networking notes it is from.",
+      parts: [
+        { id: "A", title: "Models and links", src: "Units 1 and 2: OSI and TCP/IP, devices, error control, ARQ, multiple access, Ethernet." },
+        { id: "B", title: "Network layer", src: "Units 3 to 5: addressing, subnetting, ARP, ICMP, DHCP and routing." },
+        { id: "C", title: "Transport, application and security", src: "Units 6 to 8: TCP and UDP, application protocols and ports, cryptography and IPsec." },
+      ],
+      src: null,
+      fmtRef: (ref) => `Networking notes, ${text(ref)}`,
+      qnote: (q) => `Question ${q.n} of the networking bank.`,
+      ok: "ACK received. Correct.",
+      bad: (L) => `Packet dropped. The answer is ${L}.`,
+      clean: "Zero packet loss: no mistakes.",
+      extraBtn: "Port and number sheet",
+      extraNote: "The numbers the test likes to ask, on one screen.",
+    },
   };
 
   /* ---------- active bank + per-viewer progress (never required) ---------- */
@@ -455,6 +477,7 @@
     waveWrap.hidden = true;
     if (B.id === "analog") return renderTraps();
     if (B.id === "mock") return renderToolkit();
+    if (B.id === "net") return renderNetSheet();
     setView(`
       <div class="qhead"><p class="qcount">Errata</p><button class="btn ghost" data-act="home">All sections</button></div>
       <section class="errata">
@@ -515,6 +538,32 @@
           <li><b>Lengths:</b> 1 nm = 10<sup>−7</sup> cm, 1 µm = 10<sup>−4</sup> cm, 1 µm² = 10<sup>−8</sup> cm². Squares = L/W.</li>
           <li><b>STA signs:</b> setup slack = RAT − AAT; hold slack = AAT − RHT. Uncertainty is subtracted from setup and added to the hold requirement. Positive skew helps setup and hurts hold. f<sub>max</sub> = 1/(T − WNS).</li>
           <li><b>Statistics:</b> N equal independent σ add as √N·σ. 3σ = 99.87%. CRPR credit = common delay × (late − early), with no ÷2.</li>
+        </ul>
+      </section>`);
+    app.focus({ preventScroll: true });
+  }
+
+  function renderNetSheet() {
+    setView(`
+      <div class="qhead"><p class="qcount">Port and number sheet</p><button class="btn ghost" data-act="home">All sections</button></div>
+      <section class="errata">
+        <h1 class="stem">Numbers the networking section asks</h1>
+        <p class="lede">Read this once before the test. Every number here appears in the notes with its context.</p>
+        <ul>
+          <li><b>TCP ports:</b> 20/21 FTP data/control · 22 SSH · 23 Telnet · 25 SMTP · 80 HTTP · 110 POP3 · 143 IMAP · 179 BGP · 443 HTTPS · 587 mail submission · 3389 RDP.</li>
+          <li><b>UDP ports:</b> 53 DNS (TCP for zone transfers) · 67/68 DHCP server/client · 69 TFTP · 123 NTP · 161/162 SNMP/trap · 500 IKE · 520 RIP · 2152 GTP-U · 5060 SIP.</li>
+          <li><b>No port:</b> ICMP (IP protocol 1), IGMP (2), OSPF (89), ESP (50), AH (51). TCP is 6 and UDP is 17.</li>
+          <li><b>Sizes:</b> MAC 48 bits · IPv4 32 · IPv6 128 · port 16. UDP header 8 B · TCP 20 to 60 B · IPv4 20 to 60 B · IPv6 base 40 B. Ethernet frame 64 to 1518 B, payload 46 to 1500 B.</li>
+          <li><b>Units in headers:</b> IPv4 and TCP HLEN count 4-byte words; the fragment offset counts 8-byte units.</li>
+          <li><b>Private and special:</b> 10/8 · 172.16/12 (to 172.31) · 192.168/16 · 127/8 loopback · 169.254/16 APIPA · 100.64/10 CGNAT · 224 to 239 multicast.</li>
+          <li><b>Classes:</b> A 0 to 127 · B 128 to 191 · C 192 to 223 · D 224 to 239 · E 240 to 255.</li>
+          <li><b>Masks:</b> /25 128 · /26 192 · /27 224 · /28 240 · /29 248 · /30 252. Block = 256 − mask octet; hosts = 2<sup>h</sup> − 2.</li>
+          <li><b>Windows:</b> GBN ≤ 2<sup>m</sup> − 1 · SR ≤ 2<sup>m−1</sup> · Stop-and-Wait utilisation 1/(1 + 2a).</li>
+          <li><b>ALOHA:</b> pure 18.4% at G = 0.5 · slotted 36.8% at G = 1.</li>
+          <li><b>Hamming:</b> detect s with d<sub>min</sub> = s + 1 · correct t with d<sub>min</sub> = 2t + 1.</li>
+          <li><b>ICMP:</b> 0 echo reply · 3 unreachable · 5 redirect · 8 echo request · 11 time exceeded.</li>
+          <li><b>RIP:</b> 16 = infinity, 30 s updates. <b>Admin distance:</b> connected 0 · static 1 · eBGP 20 · OSPF 110 · RIP 120.</li>
+          <li><b>Keys for n users:</b> symmetric n(n − 1)/2 · public-key 2n.</li>
         </ul>
       </section>`);
     app.focus({ preventScroll: true });
